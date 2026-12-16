@@ -1,0 +1,12 @@
+{
+  "certifications": [
+    {
+      "name": "AWS Certified Solutions Architect – Associate",
+      "issuer": "Amazon Web Services (AWS)",
+      "issued": "Dec 2026",
+      "expires": "Dec 2029",
+      "badge": "/images/certifications/aws-saa.webp",
+      "credential_url": "https://www.credly.com/badges/a3dc5394-4eaa-43f4-ad00-d9280deb9936/public_url"
+    }
+  ]
+}

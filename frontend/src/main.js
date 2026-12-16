@@ -14,6 +14,8 @@ import './assets/css/about.css'
 import './assets/css/about-rwd.css'
 import './assets/css/journey.css'
 import './assets/css/journey-rwd.css'
+import './assets/css/certifications.css'
+import './assets/css/certifications-rwd.css'
 
 const app = createApp(App)
 

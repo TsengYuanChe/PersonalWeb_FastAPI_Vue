@@ -1,8 +1,10 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import aboutData from '@/data/home/about.json'
+import certificationsData from '@/data/home/certifications.json'
 import homeJourney from '@/data/home/journey.json'
 import homeProjects from '@/data/home/projects.json'
+import CertificationsSection from '@/components/certifications/CertificationsSection.vue'
 import HomeJourneyItem from '@/components/journey/HomeJourneyItem.vue'
 import HomeProjectPreview from '@/components/projects/HomeProjectPreview.vue'
 </script>
@@ -60,6 +62,8 @@ import HomeProjectPreview from '@/components/projects/HomeProjectPreview.vue'
         />
       </div>
     </section>
+
+    <CertificationsSection :certifications="certificationsData.certifications" />
 
   </div>
 </template>

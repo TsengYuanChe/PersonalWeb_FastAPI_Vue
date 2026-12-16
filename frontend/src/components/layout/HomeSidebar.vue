@@ -32,6 +32,9 @@ defineProps({
         <RouterLink :to="{ path: '/', hash: '#projects' }" class="nav-link px-0 py-1">
           -- Projects
         </RouterLink>
+        <RouterLink :to="{ path: '/', hash: '#certifications' }" class="nav-link px-0 py-1">
+          -- Certifications
+        </RouterLink>
       </nav>
     </div>
 
