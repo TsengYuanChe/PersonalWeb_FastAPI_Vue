@@ -44,5 +44,11 @@ export function datePosition(date, journeyItem, currentMonthIndex) {
     return 0
   }
 
-  return ((bounds.end - dateValue) / duration) * 100
+  // Keep event markers within the middle 80% of a Journey period so they do not
+  // overlap the fixed start-date and Present/end-date labels at either endpoint.
+  const endpointPadding = 10
+  const eventRange = 80
+  const fullPosition = ((bounds.end - dateValue) / duration) * 100
+
+  return endpointPadding + (fullPosition / 100) * eventRange
 }
