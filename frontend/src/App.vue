@@ -11,6 +11,7 @@ import { useScrollProxy } from '@/composables/shell/useScrollProxy'
 
 const route = useRoute()
 const isHomeLayout = computed(() => route.meta.layout === 'home')
+const isAdminLayout = computed(() => route.meta.layout === 'admin' || route.meta.layout === 'admin-login')
 const scrollProxyEnabled = computed(() => isHomeLayout.value)
 const updatedTime = ref('—')
 const profilePart = ref(null)
@@ -53,6 +54,8 @@ watch(
 </script>
 
 <template>
+  <RouterView v-if="isAdminLayout" />
+  <template v-else>
   <div class="cursor-glow"></div>
   <div class="app-wrapper">
     <div
@@ -68,4 +71,5 @@ watch(
       <MobileFooter v-if="isHomeLayout" ref="mobileFooter" :updated-time="updatedTime" />
     </div>
   </div>
+  </template>
 </template>

@@ -11,6 +11,7 @@ Adam Tseng's personal software engineering portfolio is implemented as a product
 - Responsive experience across desktop, tablet, and mobile
 - Content-driven preview and detail experiences
 - Resume and professional profile links
+- Admin Portal login, protected Overview shell, and logout at `/admin` (analytics content is planned)
 
 ## Technology Stack
 
@@ -45,6 +46,8 @@ flowchart LR
 
 Home previews are bundled with the frontend, while complete About, Journey, Timeline Event, and Project content is owned by the backend. See [overview.md](overview.md) for the whole-project architecture and [DATAFLOW.md](DATAFLOW.md) for canonical runtime flows.
 
+The Admin Portal uses a separate external authentication service. `VITE_ADMIN_API_BASE` configures its origin (default `https://api.adamtseng.com`); public Portfolio API requests remain separate.
+
 ## Project Structure
 
 ```text
@@ -68,6 +71,7 @@ See [structure.md](structure.md) for the tracked repository tree and file-level 
 | [structure.md](structure.md) | Repository structure and file-level ownership |
 | [BACKEND.md](BACKEND.md) | Backend system design and maintenance boundaries |
 | [FRONTEND.md](FRONTEND.md) | Frontend system design and ownership philosophy |
+| [ADMIN.md](ADMIN.md) | Admin architecture, authentication, approved UI, and development guidelines |
 | [DATAFLOW.md](DATAFLOW.md) | Canonical runtime data movement and source-of-truth boundaries |
 | [backend/setup.md](backend/setup.md) | Backend setup, validation, and operational commands |
 
@@ -85,7 +89,8 @@ Historical documents are reference-only and do not define the current architectu
 2. **[overview.md](overview.md)** — whole-project architecture and context.
 3. **[structure.md](structure.md)** — repository structure and ownership.
 4. **[BACKEND.md](BACKEND.md) / [FRONTEND.md](FRONTEND.md)** — system design details for each application.
-5. **[DATAFLOW.md](DATAFLOW.md)** — runtime data movement and source-of-truth boundaries.
+5. **[ADMIN.md](ADMIN.md)** — Admin-specific design and authentication ownership.
+6. **[DATAFLOW.md](DATAFLOW.md)** — runtime data movement and source-of-truth boundaries.
 
 ## Getting Started
 

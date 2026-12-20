@@ -6,9 +6,9 @@ The frontend is a Vue single-page application organized around route-driven View
 
 The frontend intentionally uses two content strategies. Home preview content is bundled as small local JSON so the first screen does not wait for the backend. Detail pages consume complete backend-owned content through the frontend Content API facade. These flows serve different presentation and loading requirements and are not competing sources for complete detail content.
 
-State remains local to the application shell or owning View. There is no global state management layer because the current pages do not share mutable domain state, authentication state, or a coordinated client cache. Rendering is component-based, with shared components introduced only where current reuse establishes a stable responsibility.
+Public page state remains local to the shell or owning View. Admin authentication state is shared by a focused composable across login, guards, and logout. There is no global store or coordinated client cache. Rendering is component-based, with shared components introduced only where current reuse establishes a stable responsibility.
 
-This document defines the frontend system design, architectural responsibilities, ownership boundaries, and long-term maintenance principles. It is the design authority for frontend responsibility decisions and should change only when those responsibilities or boundaries change. Refer to `overview.md` for whole-project architecture and page behavior, `structure.md` for the current repository tree and exact file ownership, and `FRONTEND_REVIEW.md` for the historical architecture review rather than current design authority.
+This document defines shared frontend system design, architectural responsibilities, ownership boundaries, and long-term maintenance principles. Refer to `ADMIN.md` for Admin-specific architecture, authentication, UI conventions, and maintenance guidance; `overview.md` for whole-project context; `structure.md` for file ownership; and `FRONTEND_REVIEW.md` for historical review.
 
 ## Design Principles
 
@@ -24,6 +24,8 @@ This document defines the frontend system design, architectural responsibilities
 - **Predictable maintenance boundaries**: content, orchestration, presentation, interaction, and domain calculations change in the layer that owns them rather than through parallel implementations.
 
 ## Architecture
+
+The public Portfolio and Admin Portal share the same Vue application. Route metadata selects the public Home/Detail shell or the separate Admin render outlet. Admin-specific routing, authentication, and design responsibilities are defined in `ADMIN.md`.
 
 The frontend is organized through explicit ownership relationships:
 
@@ -67,7 +69,7 @@ Composables and utilities support Views and components without replacing their o
 
 ### Content API
 
-The frontend Content API is a small, single facade over the backend content service. It normalizes backend responses into the shape expected by Views and centralizes transport error handling. Resource-specific page behavior remains in Views rather than creating a second frontend service hierarchy that only mirrors the backend.
+The public Portfolio Content API is a small facade over the Portfolio content service. It normalizes backend responses into the shape expected by Views and centralizes transport error handling. Admin API access has a separate feature boundary described in `ADMIN.md`.
 
 ## Component Architecture
 
@@ -114,6 +116,7 @@ The frontend does not use Pinia or Vuex. Current mutable state is local and has 
 - request and page interaction state belongs to the route View;
 - presentation components receive state through props;
 - child intent returns through emitted events.
+- cross-route Admin authentication state belongs to its focused composable.
 
 This keeps state close to the behavior that changes it and avoids a global dependency for unrelated routes. A global store becomes appropriate only when multiple routes require the same mutable state, coordinated caching and invalidation, authentication state, or a cross-page workflow. Shared constants or static configuration alone do not justify global state management.
 
@@ -167,6 +170,7 @@ When frontend architecture or responsibility changes:
 - update `FRONTEND.md` for system design, ownership boundaries, and maintenance principles;
 - update `overview.md` for whole-project architecture, page behavior, data flow, and risk;
 - update `structure.md` for the actual repository tree and file-level ownership.
+- update `ADMIN.md` when Admin-specific architecture, authentication ownership, or UI conventions change.
 
 `FRONTEND_REVIEW.md` remains a historical review and planning artifact rather than the source of current architecture. Avoid copying detailed file inventories or operational instructions into this document. If documentation disagrees with executable code, verify the current code and update each document within its stated responsibility.
 

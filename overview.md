@@ -32,7 +32,7 @@
 
 ### 1.2 使用者可見功能
 
-**【程式碼事實】** 網站目前有四個前端 route：
+**【程式碼事實】** 公開 Portfolio 有四個前端 route；另有 Admin Phase 1 routes：
 
 1. `/`：首頁 Preview，包含 Profile、Journey、Projects。
 2. `/about`：About 詳細頁，從 FastAPI 動態載入六個結構化 sections。
@@ -47,6 +47,12 @@
 - Desktop cursor glow 與首頁內層 smooth scrolling。
 
 ## 2. 系統架構
+
+### Admin Portal（Phase 1）
+
+Frontend 另提供 `/admin/login`、`/admin`（轉向 Overview）與受保護的 `/admin/overview`。登入頁與 Admin Layout 不使用公開 Portfolio shell；Admin Header 提供登出，Sidebar 目前只有 Overview。Overview 只有標題與「Website traffic and analytics」副標題，尚無 analytics API 或圖表。Admin 使用獨立的外部 authentication service；此 repository 的 Portfolio backend 未提供 Admin authentication。Frontend guard 控制導航，實際授權由外部 service 負責。
+
+Admin login 使用已核准的 Portfolio navy／blue 視覺語言。Admin-specific architecture、authentication 與 UI conventions 由 `ADMIN.md` 定義；本文件保留整體系統與 route 層級的整合脈絡。
 
 ```text
 Browser
@@ -68,7 +74,7 @@ Uvicorn :8080 → FastAPI
 backend/data/**/*.json
 ```
 
-**【程式碼事實】** 前後端是兩個獨立 container、兩個 Cloud Run service、兩個 GitHub Actions workflow。沒有 application database、ORM、migration、authentication 或寫入 API。
+**【程式碼事實】** Portfolio 前後端是兩個獨立 container、兩個 Cloud Run service、兩個 GitHub Actions workflow。Repository 的 Portfolio backend 沒有 application database、ORM、migration、authentication 或寫入 API；Admin authentication 由外部 service 提供。
 
 ## 3. 技術棧與重要套件
 
@@ -77,7 +83,7 @@ backend/data/**/*.json
 | 技術／套件 | 版本 | 用途 | 位置 |
 |---|---:|---|---|
 | Vue | `^3.5.18` | Composition API 與 component rendering | `frontend/src/` |
-| Vue Router | `^4.5.1` | history-mode 四個 routes、route meta layout | `frontend/src/router/index.js` |
+| Vue Router | `^4.5.1` | history-mode 公開及 Admin routes、route meta layout | `frontend/src/router/index.js` |
 | Vite | `^7.0.6` | dev server、production build | `frontend/vite.config.js` |
 | Bootstrap | `^5.3.7` | spacing、flex、typography utilities | `frontend/src/main.js`、templates |
 | Bootstrap Icons | `^1.13.1` | social、status、external action icons | App 與詳細頁元件 |

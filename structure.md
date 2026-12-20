@@ -11,6 +11,7 @@ PersonalWeb_Flask_Vue/
 ├── .github/                 # GitHub Actions deployment workflows
 ├── backend/                 # FastAPI content API、schema validation、JSON content
 ├── frontend/                # Vue 3 SPA、static assets、Nginx runtime image
+├── ADMIN.md                 # Admin architecture and approved design conventions
 ├── AGENTS.md                # AI coding agent product/coding instructions
 ├── BACKEND.md               # Backend architecture and maintenance guide
 ├── overview.md              # Product、architecture、data flow、risk overview
@@ -157,6 +158,8 @@ Portfolio JSON 由 validation script 檢查；除明確標記的 template 外，
 
 ## Frontend Structure
 
+Admin Phase 1 files: `src/views/admin/AdminLoginView.vue` owns login form state and `AdminOverviewView.vue` renders the empty Overview; `src/layouts/AdminLayout.vue` composes Admin Header, Sidebar, and child route outlet; `src/composables/admin/useAuth.js` owns shared token state and session persistence; `src/api/adminApi.js` owns external authentication transport and future authorized requests; `src/assets/css/admin.css` owns Admin styling. `src/router/index.js` defines guarded routes, while `App.vue` selects the separate Admin render outlet.
+
 ```text
 frontend/
 ├── src/
@@ -165,14 +168,19 @@ frontend/
 │   ├── router/
 │   │   └── index.js
 │   ├── api/
+│   │   ├── adminApi.js
 │   │   ├── client.js
 │   │   └── contentApi.js
+│   ├── layouts/
+│   │   └── AdminLayout.vue
 │   ├── views/
+│   │   ├── admin/{AdminLoginView,AdminOverviewView}.vue
 │   │   ├── HomeView.vue
 │   │   ├── AboutView.vue
 │   │   ├── JourneyView.vue
 │   │   └── ProjectView.vue
 │   ├── components/
+│   │   ├── certifications/{CertificationItem,CertificationsSection}.vue
 │   │   ├── about/
 │   │   │   └── AboutSection.vue
 │   │   ├── journey/
@@ -190,8 +198,10 @@ frontend/
 │   │       ├── ProjectAction.vue
 │   │       ├── ProjectCard.vue
 │   │       ├── ProjectDetail.vue
+│   │       ├── ShowcaseLightbox.vue
 │   │       └── ProjectCover.vue
 │   ├── composables/
+│   │   ├── admin/useAuth.js
 │   │   ├── useAutoHeightTransition.js
 │   │   └── shell/
 │   │       ├── useHomeSectionNavigation.js
@@ -209,6 +219,7 @@ frontend/
 │   │       └── projectSearch.js
 │   ├── data/home/
 │   │   ├── about.json
+│   │   ├── certifications.json
 │   │   ├── journey.json
 │   │   └── projects.json
 │   └── assets/
@@ -220,7 +231,10 @@ frontend/
 │       │   ├── journey.css
 │       │   ├── journey-rwd.css
 │       │   ├── projects.css
-│       │   └── projects-rwd.css
+│       │   ├── projects-rwd.css
+│       │   ├── certifications.css
+│       │   ├── certifications-rwd.css
+│       │   └── admin.css
 │       └── images/journey/
 │           ├── ezoom.png
 │           ├── nycu.png

@@ -6,9 +6,11 @@ This document traces the project's one-way, read-only content flows from their p
 
 Backend content moves through repository access, service validation, transport, frontend normalization, and View-level derivation before components render it. Home preview content follows a shorter frontend-only path. The architectural responsibilities behind these boundaries are defined in `BACKEND.md` and `FRONTEND.md`.
 
-There is no runtime content write path, database, or client-side persistence layer. Runtime transformations exist only in memory, and durable changes are made to the owning JSON source.
+The public Portfolio has no runtime content write path or database. Its transformations exist only in memory, and durable content changes are made to the owning JSON source. Admin token persistence in browser `sessionStorage` is described below.
 
 ## High-Level Runtime Flow
+
+Admin authentication follows a separate external flow: `/admin/login` sends `account_name` and `password` through `adminApi.js` to the external `/auth/login` endpoint. A validated bearer response updates shared `useAuth` state and `sessionStorage`, then navigation moves to `/admin/overview`. The router checks token presence and recognizable JWT expiry before protected navigation, including reloads; the backend remains responsible for authorization. Logout removes the token and returns to login. Future authenticated Admin requests attach the bearer token and clear the session on HTTP 401. Public Portfolio requests never attach it. No refresh or server logout endpoint is assumed.
 
 ```mermaid
 flowchart LR
@@ -175,7 +177,7 @@ Authoritative content persists only in its owning JSON files. Last Updated persi
 - **One-way data flow**: authoritative data moves through explicit transformation boundaries toward its final consumer without being written back by the runtime.
 - **Stateless presentation**: rendering consumes prepared data without becoming an authoritative data owner.
 - **Normalization before rendering**: backend response envelopes are normalized before feature Views consume them.
-- **No runtime persistence**: the running application reads content and derives UI state in memory; durable updates occur only at the owning source.
+- **No Portfolio content persistence**: the running application reads public content and derives UI state in memory; durable content updates occur only at the owning source. Admin access-token session persistence is separate.
 
 ## Documentation Relationships
 
@@ -183,6 +185,7 @@ Authoritative content persists only in its owning JSON files. Last Updated persi
 - `structure.md` is the canonical repository tree and file-level ownership reference.
 - `BACKEND.md` explains backend system design, layer boundaries, and backend maintenance principles.
 - `FRONTEND.md` explains frontend system design, component ownership, and frontend maintenance principles.
+- `ADMIN.md` defines Admin-specific architecture, authentication ownership, UI conventions, and development guidelines.
 - `DATAFLOW.md` explains runtime data movement, transformation, consumption, and persistence boundaries.
 
 These documents should reference rather than reproduce one another. Exact routes, endpoints, schemas, selectors, build details, and operational instructions remain outside this document. When documentation and runtime code disagree, verify the executable flow and update each document within its stated responsibility.
