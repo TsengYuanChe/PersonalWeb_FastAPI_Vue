@@ -11,7 +11,7 @@ Adam Tseng's personal software engineering portfolio is implemented as a product
 - Responsive experience across desktop, tablet, and mobile
 - Content-driven preview and detail experiences
 - Resume and professional profile links
-- Admin Portal login, protected Overview shell, and logout at `/admin` (analytics content is planned)
+- Admin Portal login, protected Overview dashboard with website page-view analytics, and logout at `/admin`
 
 ## Technology Stack
 

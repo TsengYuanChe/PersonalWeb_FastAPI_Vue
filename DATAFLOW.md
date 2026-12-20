@@ -10,7 +10,9 @@ The public Portfolio has no runtime content write path or database. Its transfor
 
 ## High-Level Runtime Flow
 
-Admin authentication follows a separate external flow: `/admin/login` sends `account_name` and `password` through `adminApi.js` to the external `/auth/login` endpoint. A validated bearer response updates shared `useAuth` state and `sessionStorage`, then navigation moves to `/admin/overview`. The router checks token presence and recognizable JWT expiry before protected navigation, including reloads; the backend remains responsible for authorization. Logout removes the token and returns to login. Future authenticated Admin requests attach the bearer token and clear the session on HTTP 401. Public Portfolio requests never attach it. No refresh or server logout endpoint is assumed.
+Admin authentication follows a separate external flow: `/admin/login` sends `account_name` and `password` through `adminApi.js` to the external `/auth/login` endpoint. A validated bearer response updates shared `useAuth` state and `sessionStorage`, then navigation moves to `/admin/overview`. The router checks token presence and recognizable JWT expiry before protected navigation, including reloads; the backend remains responsible for authorization. Logout removes the token and returns to login. Authenticated Admin requests attach the bearer token and clear the session on HTTP 401. Public Portfolio requests never attach it. No refresh or server logout endpoint is assumed.
+
+The protected Overview calls the Admin statistics endpoint with its bearer token. The API facade transports the response; a pure utility validates counts, masks future dates, and derives page shares. The View owns loading, refresh, and error state, then passes prepared data to metric, chart, and page-performance rendering. The Yearly/Monthly switch derives from the retained response without a new request. This flow does not write Portfolio content or persist analytics data.
 
 ```mermaid
 flowchart LR

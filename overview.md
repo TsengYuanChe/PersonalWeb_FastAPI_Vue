@@ -48,9 +48,9 @@
 
 ## 2. 系統架構
 
-### Admin Portal（Phase 1）
+### Admin Portal
 
-Frontend 另提供 `/admin/login`、`/admin`（轉向 Overview）與受保護的 `/admin/overview`。登入頁與 Admin Layout 不使用公開 Portfolio shell；Admin Header 提供登出，Sidebar 目前只有 Overview。Overview 只有標題與「Website traffic and analytics」副標題，尚無 analytics API 或圖表。Admin 使用獨立的外部 authentication service；此 repository 的 Portfolio backend 未提供 Admin authentication。Frontend guard 控制導航，實際授權由外部 service 負責。
+Frontend 另提供 `/admin/login`、`/admin`（轉向 Overview）與受保護的 `/admin/overview`。登入頁與 Admin Layout 不使用公開 Portfolio shell；Admin Header 提供登出，Sidebar 目前只有 Overview。Overview 顯示網站 page-view metrics、月／日流量圖與動態 page performance，並支援手動更新；尚無其他 Admin 功能或歷史日期選擇。Admin 使用獨立的外部 authentication service 與網站統計 API；此 repository 的 Portfolio backend 未提供 Admin authentication。Frontend guard 控制導航，實際授權由外部 service 負責。
 
 Admin login 使用已核准的 Portfolio navy／blue 視覺語言。Admin-specific architecture、authentication 與 UI conventions 由 `ADMIN.md` 定義；本文件保留整體系統與 route 層級的整合脈絡。
 

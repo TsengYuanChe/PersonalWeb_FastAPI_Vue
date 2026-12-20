@@ -44,3 +44,7 @@ export async function login(accountName, password) {
 export function adminRequest(path, options) {
   return send(path, options, true)
 }
+
+export function getWebsiteVisitStats() {
+  return adminRequest('/website-visits/stats?site_key=adamtseng')
+}

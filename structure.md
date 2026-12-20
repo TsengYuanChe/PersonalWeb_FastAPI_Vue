@@ -158,7 +158,8 @@ Portfolio JSON 由 validation script 檢查；除明確標記的 template 外，
 
 ## Frontend Structure
 
-Admin Phase 1 files: `src/views/admin/AdminLoginView.vue` owns login form state and `AdminOverviewView.vue` renders the empty Overview; `src/layouts/AdminLayout.vue` composes Admin Header, Sidebar, and child route outlet; `src/composables/admin/useAuth.js` owns shared token state and session persistence; `src/api/adminApi.js` owns external authentication transport and future authorized requests; `src/assets/css/admin.css` owns Admin styling. `src/router/index.js` defines guarded routes, while `App.vue` selects the separate Admin render outlet.
+Admin files: `src/views/admin/AdminLoginView.vue` owns login form state and `AdminOverviewView.vue` owns dashboard orchestration; `src/layouts/AdminLayout.vue` composes Admin Header, Sidebar, and child route outlet; `src/composables/admin/useAuth.js` owns shared token state and session persistence; `src/api/adminApi.js` owns external authentication and statistics transport; `src/assets/css/admin.css` owns Admin styling. `src/router/index.js` defines guarded routes, while `App.vue` selects the separate Admin render outlet.
+Admin Phase 2 extends `AdminOverviewView.vue` with statistics loading, refresh, and dashboard composition. `src/components/admin/TrafficChart.vue` renders monthly/daily SVG charts; `PagePerformance.vue` renders dynamic path rows and the local period toggle. `src/utils/admin/websiteStats.js` validates responses and owns pure date, masking, sorting, and percentage calculations. `adminApi.js` also exposes the authenticated statistics request.
 
 ```text
 frontend/
@@ -180,6 +181,7 @@ frontend/
 │   │   ├── JourneyView.vue
 │   │   └── ProjectView.vue
 │   ├── components/
+│   │   ├── admin/{TrafficChart,PagePerformance}.vue
 │   │   ├── certifications/{CertificationItem,CertificationsSection}.vue
 │   │   ├── about/
 │   │   │   └── AboutSection.vue
@@ -212,6 +214,7 @@ frontend/
 │   │   ├── siteLinks.js
 │   │   └── pageMeta.js
 │   ├── utils/
+│   │   ├── admin/websiteStats.js
 │   │   ├── journey/
 │   │   │   ├── journeyLogos.js
 │   │   │   └── timelineMath.js

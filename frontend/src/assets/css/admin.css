@@ -47,6 +47,52 @@
 .admin-sidebar a.is-active, .admin-sidebar a:hover { color: #9bbcff; background: rgba(155,188,255,.08); }
 .admin-main { min-width: 0; padding: 36px; }
 .admin-overview p { color: var(--site-secondary); }
+.admin-overview__heading, .admin-panel__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.admin-overview__heading { margin-bottom: 26px; }
+.admin-overview__heading h1 { margin: 0 0 5px; }
+.admin-overview__heading p { margin: 0; }
+.admin-overview__heading button, .admin-overview__error button, .admin-performance__toggle button { padding: 8px 12px; border: 1px solid rgba(143,163,189,.4); border-radius: 7px; color: var(--site-text); background: #14263b; cursor: pointer; }
+.admin-overview button:hover:not(:disabled) { border-color: #9bbcff; }
+.admin-overview button:disabled { opacity: .6; cursor: wait; }
+.admin-overview button:focus-visible { outline: 2px solid #9bbcff; outline-offset: 2px; }
+.admin-overview__error { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid rgba(255,181,181,.25); border-radius: 8px; background: rgba(255,181,181,.07); color: #ffb5b5 !important; }
+.admin-panel { min-width: 0; padding: 24px; border: 1px solid rgba(143,163,189,.22); border-radius: 12px; background: #122238; }
+.admin-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.admin-metric { min-height: 154px; }
+.admin-metric > i { color: #9bbcff; font-size: 1.25rem; }
+.admin-metric p { margin: 12px 0 4px; font-size: .85rem; }
+.admin-metric strong { display: block; font-size: 1.8rem; line-height: 1.25; }
+.admin-metric small { display: block; margin-top: 7px; color: var(--site-secondary); }
+.admin-metric--loading { background: #182a40; animation: admin-pulse 1.5s ease-in-out infinite alternate; }
+@keyframes admin-pulse { to { opacity: .55; } }
+.admin-chart, .admin-performance { margin-bottom: 22px; }
+.admin-panel__heading { align-items: center; margin-bottom: 16px; }
+.admin-panel__heading h2 { margin: 0; font-size: 1.15rem; }
+.admin-panel__heading > span, .admin-chart__axis-title { color: var(--site-secondary); font-size: .85rem; }
+.admin-chart__scroll { width: 100%; overflow-x: auto; }
+.admin-chart svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.admin-chart__grid { stroke: rgba(143,163,189,.2); }
+.admin-chart__axis { fill: var(--site-secondary); font-size: 11px; }
+.admin-chart__axis--future { opacity: .45; }
+.admin-chart__bar { fill: #9bbcff; }
+.admin-chart__hit { fill: transparent; }
+.admin-chart__area { fill: rgba(155,188,255,.12); }
+.admin-chart__line { fill: none; stroke: #9bbcff; stroke-width: 2; }
+.admin-chart__dot { fill: #9bbcff; }
+.admin-chart__axis-title { margin: 0; text-align: center; }
+.admin-empty { margin: 0; padding: 24px 0; }
+.admin-performance__toggle { display: flex; gap: 4px; }
+.admin-performance__toggle button { font-size: .82rem; }
+.admin-performance__toggle button[aria-pressed="true"] { border-color: #9bbcff; color: #9bbcff; }
+.admin-performance__row + .admin-performance__row { margin-top: 18px; }
+.admin-performance__labels { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; font-size: .85rem; }
+.admin-performance__labels div { display: grid; min-width: 0; }
+.admin-performance__labels span { color: var(--site-secondary); overflow-wrap: anywhere; }
+.admin-performance__track { height: 8px; border-radius: 8px; background: #0c1a2b; overflow: hidden; }
+.admin-performance__track span { display: block; height: 100%; border-radius: inherit; background: #9bbcff; }
+@media (max-width: 1100px) { .admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .admin-metrics { grid-template-columns: minmax(0, 1fr); } .admin-panel { padding: 18px; } .admin-performance__labels { flex-direction: column; gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .admin-metric--loading { animation: none; } }
 .admin-layout :is(a, button, input):focus-visible { outline: 2px solid #9bbcff; outline-offset: 2px; }
 @media (max-width: 768px) {
   .admin-login { padding: 24px 16px; }
